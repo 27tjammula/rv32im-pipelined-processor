@@ -14,9 +14,9 @@
 // RV opcodes are 7 bits
 `define OPCODE_SIZE 6:0
 
-`include "../hw2a-divider/DividerUnsigned.sv"
-`include "../hw2b-cla/CarryLookaheadAdder.sv"
-`include "cycle_status.sv"
+`include "../divider/DividerUnsigned.sv"
+`include "../cla/CarryLookaheadAdder.sv"
+`include "../common/cycle_status.sv"
 
 module RegFile (
     input logic [4:0] rd,
@@ -178,7 +178,7 @@ module DatapathSingleCycle (
 
   // this code is only for simulation, not synthesis
   `ifndef SYNTHESIS
-  `include "RvDisassembler.sv"
+  `include "../common/RvDisassembler.sv"
   string disasm_string;
   always_comb begin
     disasm_string = rv_disasm(insn_from_imem);

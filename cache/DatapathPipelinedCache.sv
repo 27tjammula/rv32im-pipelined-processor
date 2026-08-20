@@ -17,11 +17,11 @@
 `endif
 
 `ifndef SYNTHESIS
-  `include "../hw3-singlecycle/RvDisassembler.sv"
+  `include "../common/RvDisassembler.sv"
 `endif
-`include "../hw2b-cla/cla.sv"
-`include "../hw4-multicycle/DividerUnsignedPipelined.sv"
-`include "../hw5-pipelined/cycle_status.sv"
+`include "../cla/CarryLookaheadAdder.sv"
+`include "../divider/DividerUnsignedPipelined.sv"
+`include "../common/cycle_status.sv"
 `include "AxilCache.sv"
 
 module Disasm #(
